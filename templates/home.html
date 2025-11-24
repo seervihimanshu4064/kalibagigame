@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Custom Bootstrap</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+      body {
+        background: #e9ecef;
+        padding-top: 50px;
+      }
+      .welcome-box {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.07);
+        padding: 30px 40px;
+        max-width: 500px;
+        margin: 50px auto;
+        text-align: center;
+      }
+      h1 {
+        color: #337ab7;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="welcome-box">
+      <h1>Welcome to Kali Bagi Game</h1>
+      <p class="lead">Play, Compete, and Enjoy!</p>
+      <a href="{{ url_for('gamestarting') }}" class="btn btn-success btn-lg">Start Game</a>
+    </div>
+  </body>
+</html>

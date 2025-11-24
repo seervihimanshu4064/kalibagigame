@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Kali Bagi - Start Game</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+      body { background:#f8f9fa; }
+      .start-box {
+        background:#fff;
+        border-radius:10px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        max-width:400px;
+        margin:80px auto;
+        padding:30px 28px;
+      }
+      .form-control, .btn { font-size:16px; }
+    </style>
+  </head>
+  <body>
+    <div class="start-box">
+      <h2 class="text-center" style="color:#337ab7;">Start Kali Bagi Game</h2>
+      <form id="gameForm" action="{{ url_for('gamestart') }}" method="post">
+        <div class="form-group">
+          <label for="playerNum">Number of Players</label>
+          <select class="form-control" id="playerNum" name="player_num" required onchange="showNameInputs()">
+            <option value="" disabled selected>Select number</option>
+            <option value="1">1 Player</option>
+            <option value="2">2 Players</option>
+            <option value="3">3 Players</option>
+            <option value="4">4 Players</option>
+          </select>
+        </div>
+        <div id="nameInputs"></div>
+        <button type="submit" id="startBtn" class="btn btn-success btn-block">Start Game</button>
+      </form>
+      <button id="refreshBtn" class="btn btn-info btn-block" style="display:none;" onclick="window.location.reload();">
+        refersh game
+      </button>
+    </div>
+    <script>
+      function showNameInputs() {
+        var num = document.getElementById('playerNum').value;
+        var output = '';
+        for(var i=1; i<=num; i++) {
+          output +=
+            '<div class="form-group">' +
+            '<label for="player_name_'+i+'">Player '+i+' Name</label>' +
+            '<input type="text" class="form-control" name="player_name_'+i+'" id="player_name_'+i+'" required>' +
+            '</div>';
+        }
+        document.getElementById('nameInputs').innerHTML = output;
+      }
+
+      document.getElementById('gameForm').onsubmit = function() {
+        // Hide Start Game button, show Refresh Table
+        document.getElementById('startBtn').style.display = 'none';
+        document.getElementById('refreshBtn').style.display = 'block';
+      };
+    </script>
+  </body>
+</html>
